@@ -1,0 +1,2 @@
+Python reference says:
+                    img_data = requests.get(file_info['url'], headers=headers).content

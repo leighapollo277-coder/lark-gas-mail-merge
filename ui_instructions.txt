@@ -1,0 +1,3 @@
+Since it's an "Open Link" button, the user needs to build the URL dynamically using Lark's formula.
+The formula for the URL should look like:
+CONCAT("https://script.google.com/macros/s/AKfycbyy6Old_K66nLb1i8B0DTj6U2nWaMqhfnXDTByj9yP2bAaZ2fLABsZGSk2MtlRU7EWJ/exec?action=single&secret=YOUR_SECURE_RANDOM_STRING&record_id=", [Case No])

@@ -1,0 +1,2 @@
+Python reference from user:
+img_data = requests.get(file_info['url'], headers=headers).content

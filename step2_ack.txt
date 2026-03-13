@@ -1,0 +1,1 @@
+Instructing user to check log details or run test harness

@@ -1,0 +1,6 @@
+.DS_Store
+*.gas-scripts-lock.json
+node_modules
+dist
+.clasp.json
+clasp.json
