@@ -24,6 +24,7 @@ You don't need complex formulas in your base! You can force dates and numbers in
 
 * **Dates:** `{{Arrival Date | MMM dd, yyyy}}` ⇨ "Jan 05, 2026"
 * **Currency:** `{{Price | $#,##0.00}}` ⇨ "$1,500.00"
+* **Percentage:** `{{Conversion Rate | 0.00%}}` ⇨ If the value in Lark is `0.5`, it outputs "50.00%"
 
 ### Auto-Images & Keeping Photos Together!
 If you have a column filled with uploaded photos, you can just write `{{Attachments}}` and it will securely grab those photos and stitch them seamlessly down the page.

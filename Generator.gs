@@ -313,6 +313,11 @@ var Generator = (function() {
                         img.setHeight(height * (targetWidth / width));
                     }
                     insertIndex++; 
+                    // Add a newline "one line space" between photos if this is not the last one
+                    if (j < attachmentArray.length - 1) {
+                        imgParent.insertText(insertIndex, "\n\n");
+                        insertIndex++;
+                    }
                 }
             } else {
                  // Not an image, just append its name at the end of the paragraph
@@ -578,6 +583,11 @@ var Generator = (function() {
                }
                
                insertIndex++;
+               // Add a newline "one line space" between photos if this is not the last one
+               if (imgArrIdx < imgDataArray.length - 1) {
+                 imgParent.insertText(insertIndex, "\n\n");
+                 insertIndex++;
+               }
             }
             
             if (textElement.getText() === "" && imgParent.getNumChildren() > 1) {
@@ -626,9 +636,9 @@ var Generator = (function() {
         throw new Error("TEMPLATE_ID missing in Configuration.");
     }
 
-    var folder = DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID);
     var templateFile = DriveApp.getFileById(templateId);
-    var newFile = templateFile.makeCopy(newFileName, folder);
+    // Create copy in user's root temporarily to avoid early access
+    var newFile = templateFile.makeCopy(newFileName);
     
     var newDocId = newFile.getId();
     var doc = DocumentApp.openById(newDocId);
@@ -682,6 +692,11 @@ var Generator = (function() {
     
     // Explicitly commit changes to the actual target file
     doc.saveAndClose();
+    
+    // Move the completed file to the destination folder
+    var targetFolder = DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID);
+    newFile.moveTo(targetFolder);
+
     return newFile.getUrl();
   }
   
