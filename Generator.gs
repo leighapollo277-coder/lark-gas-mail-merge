@@ -636,9 +636,9 @@ var Generator = (function() {
         throw new Error("TEMPLATE_ID missing in Configuration.");
     }
 
+    var folder = DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID);
     var templateFile = DriveApp.getFileById(templateId);
-    // Create copy in user's root temporarily to avoid early access
-    var newFile = templateFile.makeCopy(newFileName);
+    var newFile = templateFile.makeCopy(newFileName, folder);
     
     var newDocId = newFile.getId();
     var doc = DocumentApp.openById(newDocId);
@@ -692,11 +692,6 @@ var Generator = (function() {
     
     // Explicitly commit changes to the actual target file
     doc.saveAndClose();
-    
-    // Move the completed file to the destination folder
-    var targetFolder = DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID);
-    newFile.moveTo(targetFolder);
-
     return newFile.getUrl();
   }
   
